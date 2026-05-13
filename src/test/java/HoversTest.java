@@ -45,11 +45,11 @@ public class HoversTest {
             WebElement figure = figures.get(i);
             actions.moveToElement(figure).perform();
             String name = figure.findElement(By.tagName("h5")).getText();
-            assertTrue(name.contains("user" + (i + 1)));
+            softAssert.assertTrue(name.contains("user" + (i + 1)));
             WebElement link = figure.findElement(By.tagName("a"));
             link.click();
             String pageSource = driver.getPageSource();
-            assertFalse(pageSource.contains("404"));
+            softAssert.assertFalse(pageSource.contains("404"));
             driver.navigate().back();
         }
         softAssert.assertAll();
