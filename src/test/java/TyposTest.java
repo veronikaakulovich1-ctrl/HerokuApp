@@ -27,7 +27,7 @@ public class TyposTest {
         driver.get("https://the-internet.herokuapp.com/typos");
         SoftAssert softAssert = new SoftAssert();
         for (int i = 0; i < 10; i++) {
-            WebElement element = driver.findElement(By.tagName("p"));
+            WebElement element = driver.findElement(By.xpath("//p[2]"));
             String secondString = element.getText();
                 softAssert.assertEquals(secondString, "Sometimes you'll see a typo, other times you won't.");
                 driver.navigate().refresh();
